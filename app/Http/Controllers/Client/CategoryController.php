@@ -36,7 +36,8 @@ class CategoryController extends Controller
             return $products;
         }
 
-        $bredCrumbs = CategoryResource::collection(CategoryService::getCategoryParents($category))->resolve();
+        $bredCrumbs = CategoryService::getCategoryParents($category);
+        $bredCrumbs = CategoryResource::collection($bredCrumbs->push($category))->resolve();
         $categoryChildren = CategoryResource::collection($category->children)->resolve();
 
         $category = CategoryResource::make($category)->resolve();

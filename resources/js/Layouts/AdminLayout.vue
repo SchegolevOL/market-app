@@ -132,7 +132,7 @@ export default {
         >
             <!-- Logo -->
             <div class="flex items-center justify-between h-20 px-6 border-b border-slate-700/50">
-                <Link :href="route('dashboard')" class="flex items-center gap-3 group">
+                <Link :href="route('client.categories.index')" class="flex items-center gap-3 group">
                     <div class="flex items-center justify-center w-10 h-10 bg-gradient-to-br from-emerald-400 to-cyan-500 rounded-xl shadow-lg group-hover:shadow-emerald-500/50 transition-shadow duration-200">
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
