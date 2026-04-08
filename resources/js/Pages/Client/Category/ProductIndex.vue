@@ -96,7 +96,7 @@ export default defineComponent({
                 <div class="text-center">
                     <!-- Breadcrumb -->
                     <nav v-if="bredCrumbs && bredCrumbs.length > 0" class="flex items-center justify-center gap-2 text-sm text-teal-100 mb-4">
-                        <Link :href="route('client.cards.index')" class="hover:text-white transition-colors">
+                        <Link :href="route('client.carts.index')" class="hover:text-white transition-colors">
                             Главная
                         </Link>
                         <span>/</span>

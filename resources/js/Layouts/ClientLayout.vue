@@ -74,7 +74,7 @@ export default {
                 <div class="flex h-20 items-center justify-between">
                     <!-- Logo -->
                     <div class="flex items-center gap-3">
-                        <Link :href="route('client.cards.index')" class="group flex items-center gap-3">
+                        <Link :href="route('client.carts.index')" class="group flex items-center gap-3">
                             <div class="relative">
                                 <div class="absolute inset-0 bg-gradient-to-r from-teal-400 to-emerald-500 rounded-xl blur-lg opacity-40 group-hover:opacity-60 transition-opacity"></div>
                                 <div class="relative bg-gradient-to-r from-teal-500 to-emerald-600 p-2.5 rounded-xl shadow-lg">
@@ -124,7 +124,7 @@ export default {
                     <div class="flex items-center gap-3">
                         <!-- Cart -->
                         <Link
-                            :href="route('client.cards.index')"
+                            :href="route('client.carts.index')"
                             class="group relative bg-gradient-to-r from-teal-500 to-emerald-600 text-white p-2.5 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
                         >
                             <svg
@@ -183,7 +183,7 @@ export default {
                                         class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50"
                                     >
                                         <Link
-
+:href="route('profile.edit')"
                                             class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-teal-600 transition-all"
                                             @click="closeUserMenu"
                                         >
@@ -193,7 +193,7 @@ export default {
                                             Профиль
                                         </Link>
                                         <Link
-                                            :href="route('client.cards.index')"
+                                            :href="route('client.carts.index')"
                                             class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-teal-600 transition-all"
                                             @click="closeUserMenu"
                                         >

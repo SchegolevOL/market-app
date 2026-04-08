@@ -1,0 +1,216 @@
+@startuml Database Schema - Market App
+
+' Стиль диаграммы
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam linetype ortho
+
+' ============================================
+' ТАБЛИЦА USERS (Пользователи)
+' ============================================
+class users {
+  +id : bigint [PK]
+  --
+  +name : string
+  +email : string [UK]
+  +email_verified_at : timestamp
+  +password : string
+  +remember_token : string
+  +created_at : timestamp
+  +updated_at : timestamp
+}
+
+' ============================================
+' ТАБЛИЦА ROLES (Роли)
+' ============================================
+class roles {
+  +id : bigint [PK]
+  --
+  +title : string
+  +created_at : timestamp
+  +updated_at : timestamp
+}
+
+' ============================================
+' ТАБЛИЦА ROLE_USER (Связь пользователей и ролей)
+' ============================================
+class role_user {
+  +id : bigint [PK]
+  --
+  +user_id : bigint [FK]
+  +role_id : bigint [FK]
+  +created_at : timestamp
+  +updated_at : timestamp
+}
+
+' ============================================
+' ТАБЛИЦА CATEGORIES (Категории)
+' ============================================
+class categories {
+  +id : bigint [PK]
+  --
+  +parent_id : bigint [FK]
+  +title : string
+  +created_at : timestamp
+  +updated_at : timestamp
+}
+
+' ============================================
+' ТАБЛИЦА PRODUCT_GROUPS (Группы товаров)
+' ============================================
+class product_groups {
+  +id : bigint [PK]
+  --
+  +category_id : bigint [FK]
+  +title : string
+  +created_at : timestamp
+  +updated_at : timestamp
+}
+
+' ============================================
+' ТАБЛИЦА PRODUCTS (Товары)
+' ============================================
+class products {
+  +id : bigint [PK]
+  --
+  +product_group_id : bigint [FK]
+  +category_id : bigint [FK]
+  +parent_id : bigint [FK]
+  +title : string
+  +description : text
+  +content : text
+  +price : decimal
+  +old_price : decimal
+  +qty : unsigned int
+  +article : unsigned bigint [UK]
+  +created_at : timestamp
+  +updated_at : timestamp
+}
+
+' ============================================
+' ТАБЛИЦА PARAMS (Параметры/Характеристики)
+' ============================================
+class params {
+  +id : bigint [PK]
+  --
+  +title : string
+  +label : string
+  +category_id : bigint [FK]
+  +filter_type : unsigned smallint
+  +is_show_in_card : boolean
+  +created_at : timestamp
+  +updated_at : timestamp
+}
+
+' ============================================
+' ТАБЛИЦА PARAM_PRODUCT (Связь товаров и параметров)
+' ============================================
+class param_product {
+  +id : bigint [PK]
+  --
+  +product_id : bigint [FK]
+  +param_id : bigint [FK]
+  +value : string
+  +created_at : timestamp
+  +updated_at : timestamp
+}
+
+' ============================================
+' ТАБЛИЦA IMAGES (Изображения - полиморфная)
+' ============================================
+class images {
+  +id : bigint [PK]
+  --
+  +imageable_type : string
+  +imageable_id : bigint
+  +path : string
+  +type : string
+  +created_at : timestamp
+  +updated_at : timestamp
+}
+
+' ============================================
+' ТАБЛИЦА ORDERS (Заказы)
+' ============================================
+class orders {
+  +id : bigint [PK]
+  --
+  +user_id : bigint [FK]
+  +total_price : decimal
+  +status : unsigned smallint
+  +created_at : timestamp
+  +updated_at : timestamp
+}
+
+' ============================================
+' ТАБЛИЦА CARTS (Корзина)
+' ============================================
+class carts {
+  +id : bigint [PK]
+  --
+  +product_id : bigint [FK]
+  +user_id : bigint [FK]
+  +order_id : bigint [FK]
+  +qty : unsigned int
+  +status : unsigned smallint
+  +created_at : timestamp
+  +updated_at : timestamp
+}
+
+' ============================================
+' СВЯЗИ МЕЖДУ ТАБЛИЦАМИ
+' ============================================
+
+' Пользователи и роли (многие-ко-многим)
+users "1" -- "0..*" role_user : имеет
+roles "1" -- "0..*" role_user : имеет
+
+' Категории (рекурсивная связь)
+categories "0..1" -- "0..*" categories : родитель/потомки
+
+' Категории и группы товаров
+categories "1" -- "0..*" product_groups : содержит
+
+' Категории и товары
+categories "1" -- "0..*" products : содержит
+
+' Категории и параметры
+categories "1" -- "0..*" params : имеет
+
+' Группы товаров и товары
+product_groups "1" -- "0..*" products : содержит
+
+' Товары (рекурсивная связь - вариации товаров)
+products "0..1" -- "0..*" products : родитель/вариация
+
+' Товары и параметры (многие-ко-многим)
+products "1" -- "0..*" param_product : имеет
+params "1" -- "0..*" param_product : имеет
+
+' Товары и корзина
+products "1" -- "0..*" carts : содержится в
+
+' Пользователи и заказы
+users "1" -- "0..*" orders : оформляет
+
+' Пользователи и корзина
+users "1" -- "0..*" carts : имеет
+
+' Заказы и корзина
+orders "1" -- "0..*" carts : включает
+
+' Полиморфная связь изображений
+images ..> products : imageable
+images ..> categories : imageable
+images ..> product_groups : imageable
+
+note bottom of images
+  Полиморфная связь:
+  imageable_type + imageable_id
+  могут относиться к:
+  - products
+  - categories
+  - product_groups
+end note
+
+@enduml

@@ -1,13 +1,5 @@
 {
-    "mcpServers": {
-        "shadcn": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "@jpisnice/shadcn-ui-mcp-server@latest"
-            ]
+  "mcpServers": {
 
-        }
-    },
-    "version": 3
+  }
 }
